@@ -1,0 +1,1187 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="八千代リハビリテーション学院 — 理学療法士・作業療法士を目指す専門学校。カマチグループ（学校法人巨樹の会）の豊富な実習環境で、即戦力のセラピストへ。" />
+  <title>八千代リハビリテーション学院 | 理学療法士・作業療法士を目指す専門学校</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --navy:        #0D3A6E;
+      --navy-dark:   #07244A;
+      --navy-light:  #1A5FA8;
+      --teal:        #1EA896;
+      --teal-light:  #26C4AF;
+      --orange:      #F5871F;
+      --orange-dark: #D97016;
+      --white:       #FFFFFF;
+      --gray-50:     #F7F9FC;
+      --gray-100:    #EEF2F7;
+      --gray-200:    #E2E8F0;
+      --gray-500:    #718096;
+      --gray-600:    #4A5568;
+      --gray-700:    #2D3748;
+      --gray-900:    #1A202C;
+      --radius-sm:   6px;
+      --radius:      12px;
+      --radius-lg:   20px;
+      --shadow-sm:   0 1px 4px rgba(0,0,0,.08);
+      --shadow:      0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg:   0 8px 32px rgba(0,0,0,.14);
+      --transition:  .25s ease;
+      --container:   1160px;
+      --header-h:    72px;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      color: var(--gray-900);
+      background: var(--white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ===== UTILITIES ===== */
+    .container { max-width: var(--container); margin-inline: auto; padding-inline: 20px; }
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--navy-dark);
+    }
+    .section-title em { font-style: normal; color: var(--teal); }
+    .section-lead { font-size: .95rem; color: var(--gray-600); margin-top: 16px; max-width: 560px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: 50px; font-size: .9rem; font-weight: 700;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--orange); color: var(--white); box-shadow: 0 4px 16px rgba(245,135,31,.35); }
+    .btn-primary:hover { background: var(--orange-dark); box-shadow: 0 6px 20px rgba(245,135,31,.45); }
+    .btn-secondary { background: var(--white); color: var(--navy); border: 2px solid var(--navy); }
+    .btn-secondary:hover { background: var(--navy); color: var(--white); }
+    .btn-line { background: #06C755; color: var(--white); box-shadow: 0 4px 16px rgba(6,199,85,.3); }
+    .btn-line:hover { background: #05B04B; }
+
+    /* Fade-in */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: .1s; }
+    .fade-in-delay-2 { transition-delay: .2s; }
+    .fade-in-delay-3 { transition-delay: .3s; }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--header-h);
+      background: rgba(7,36,74,.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .site-header .container { height: 100%; display: flex; align-items: center; gap: 24px; }
+    .site-logo { flex-shrink: 0; display: flex; flex-direction: column; line-height: 1.2; }
+    .site-logo .logo-jp { font-size: .95rem; font-weight: 700; color: var(--white); white-space: nowrap; }
+    .site-logo .logo-en { font-size: .62rem; color: rgba(255,255,255,.45); letter-spacing: .05em; }
+    .site-nav { flex: 1; display: none; }
+    @media (min-width: 1024px) { .site-nav { display: block; } }
+    .site-nav ul { display: flex; gap: 4px; justify-content: center; }
+    .site-nav a { padding: 6px 12px; border-radius: var(--radius-sm); font-size: .82rem; font-weight: 500; color: rgba(255,255,255,.75); transition: color var(--transition), background var(--transition); }
+    .site-nav a:hover { color: var(--white); background: rgba(255,255,255,.1); }
+    .header-ctas { display: none; gap: 10px; margin-left: auto; flex-shrink: 0; }
+    @media (min-width: 768px) { .header-ctas { display: flex; } }
+    .header-ctas .btn { padding: 10px 18px; font-size: .82rem; border-radius: 8px; }
+    .hamburger { margin-left: auto; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: var(--radius-sm); transition: background var(--transition); }
+    .hamburger:hover { background: rgba(255,255,255,.1); }
+    @media (min-width: 1024px) { .hamburger { display: none; } }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: transform var(--transition), opacity var(--transition); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-nav { position: fixed; top: var(--header-h); left: 0; right: 0; background: var(--navy-dark); z-index: 999; padding: 20px; display: none; flex-direction: column; gap: 4px; box-shadow: var(--shadow-lg); }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { padding: 14px 16px; border-radius: var(--radius); font-size: .95rem; font-weight: 500; color: rgba(255,255,255,.8); border-bottom: 1px solid rgba(255,255,255,.06); transition: background var(--transition); }
+    .mobile-nav a:hover { background: rgba(255,255,255,.07); color: var(--white); }
+    .mobile-nav .mobile-ctas { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--navy-dark);
+      padding-top: var(--header-h);
+    }
+
+    /* ---- 写真背景レイヤー ----
+       実写真を使う場合：
+         .hero-photo の background-image を差し替えるか、
+         HTML側の style 属性で url('images/hero.png') を指定してください。
+    -------------------------------------------------- */
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 25%;
+      background-repeat: no-repeat;
+      /* 写真がない場合のフォールバック */
+      background-color: var(--navy-dark);
+    }
+
+    /* テキスト可読性のためのグラデーションオーバーレイ */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        /* 左（テキスト側）: しっかり暗く */
+        linear-gradient(
+          to right,
+          rgba(7,36,74,.82) 0%,
+          rgba(7,36,74,.70) 45%,
+          rgba(7,36,74,.40) 68%,
+          rgba(7,36,74,.15) 100%
+        ),
+        /* 上下の処理 */
+        linear-gradient(
+          to bottom,
+          rgba(7,36,74,.35) 0%,
+          transparent 25%,
+          transparent 65%,
+          rgba(7,36,74,.55) 100%
+        );
+    }
+
+    /* ブランドカラー色調補正（ティール寄りに引き締める） */
+    .hero-tint {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 35%, rgba(30,168,150,.15) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 70%, rgba(13,58,110,.25) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Organic floating blobs（テキスト側の装飾） */
+    .hero-blob { position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-blob-a {
+      width: 500px; height: 500px;
+      top: -120px; left: -80px;
+      background: radial-gradient(circle, rgba(13,58,110,.45) 0%, transparent 65%);
+      animation: blobDrift 14s ease-in-out infinite;
+    }
+    .hero-blob-b {
+      width: 350px; height: 350px;
+      bottom: -80px; left: 20%;
+      background: radial-gradient(circle, rgba(30,168,150,.12) 0%, transparent 65%);
+      animation: blobDrift 18s ease-in-out infinite reverse;
+    }
+    @keyframes blobDrift {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33%       { transform: translate(20px,-18px) scale(1.03); }
+      66%       { transform: translate(-15px,14px) scale(.97); }
+    }
+
+    /* Two-column layout */
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-block: 80px 112px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-inner { grid-template-columns: 56fr 44fr; gap: 48px; padding-block: 100px 128px; }
+    }
+
+    /* Eyebrow */
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+    .eyebrow-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal), 0 0 22px rgba(30,168,150,.35);
+    }
+    .eyebrow-text { font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.52); letter-spacing: .08em; }
+
+    /* Big headline */
+    .hero-headline {
+      font-size: clamp(2.4rem, 5.5vw, 3.9rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--white);
+      letter-spacing: -.035em;
+      margin-bottom: 8px;
+    }
+
+    /* Marker highlight — hand-crafted feel */
+    .hero-mark {
+      position: relative;
+      display: inline;
+      color: var(--white);
+    }
+    .hero-mark::before {
+      content: '';
+      position: absolute;
+      bottom: 4px; left: -5px; right: -5px;
+      height: 38%;
+      background: var(--orange);
+      opacity: .38;
+      z-index: -1;
+      transform: skewX(-5deg) rotate(-.4deg);
+      border-radius: 4px;
+    }
+
+    /* Hand-drawn wavy underline (SVG, animated) */
+    .hero-wave-line { display: block; margin-bottom: 28px; overflow: visible; }
+    .hero-wave-line path {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      animation: drawLine 1.1s cubic-bezier(.4,0,.2,1) forwards 1s;
+    }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+    /* Sub text */
+    .hero-sub {
+      font-size: .95rem;
+      color: rgba(255,255,255,.6);
+      line-height: 1.95;
+      margin-bottom: 44px;
+      max-width: 460px;
+    }
+    .hero-sub strong { color: rgba(255,255,255,.85); font-weight: 600; }
+
+    /* CTA buttons */
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 64px; }
+
+    .btn-hero-main {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--orange); color: var(--white);
+      padding: 17px 30px; border-radius: 50px;
+      font-size: .95rem; font-weight: 700;
+      box-shadow: 0 6px 24px rgba(245,135,31,.42);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-hero-main:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(245,135,31,.55); }
+    .btn-hero-main svg { flex-shrink: 0; transition: transform var(--transition); }
+    .btn-hero-main:hover svg { transform: translateX(4px); }
+
+    .btn-hero-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.08); color: rgba(255,255,255,.8);
+      padding: 17px 24px; border-radius: 50px;
+      font-size: .9rem; font-weight: 600;
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      transition: background var(--transition), color var(--transition);
+    }
+    .btn-hero-ghost:hover { background: rgba(255,255,255,.16); color: var(--white); }
+
+    /* Scroll hint */
+    .hero-scroll { display: flex; align-items: center; gap: 12px; font-size: .72rem; font-weight: 500; color: rgba(255,255,255,.28); letter-spacing: .18em; text-transform: uppercase; }
+    .hero-scroll-bar { width: 40px; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.35), transparent); }
+
+    /* Network SVG illustration
+       写真を入れた際は .hero-visual に class="hero-visual--hidden" を追加すると
+       右側に写真が見えるようになります（任意）
+    */
+    .hero-visual { display: none; align-items: center; justify-content: center; }
+    @media (min-width: 900px) { .hero-visual { display: flex; } }
+    .hero-visual--hidden { display: none !important; }
+    .network-svg { width: 100%; max-width: 400px; height: auto; }
+
+    /* Node float animations */
+    .n-float-a { animation: nFloat 4.2s ease-in-out infinite; }
+    .n-float-b { animation: nFloat 5.8s ease-in-out infinite .6s; }
+    .n-float-c { animation: nFloat 7.2s ease-in-out infinite 1.2s; }
+    .n-float-d { animation: nFloat 6.1s ease-in-out infinite 2s; }
+    .n-float-e { animation: nFloat 4.8s ease-in-out infinite .3s; }
+    .n-float-f { animation: nFloat 8s ease-in-out infinite 1.8s; }
+    @keyframes nFloat {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      35%       { transform: translateY(-10px) translateX(4px); }
+      68%       { transform: translateY(6px) translateX(-3px); }
+    }
+    .n-ring-outer { animation: ringRotate 70s linear infinite; transform-origin: 210px 210px; }
+    .n-ring-mid   { animation: ringRotate 45s linear infinite reverse; transform-origin: 210px 210px; }
+    @keyframes ringRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* Diagonal bottom cut */
+    .hero-cut { position: absolute; bottom: -1px; left: 0; right: 0; line-height: 0; z-index: 2; }
+    .hero-cut svg { display: block; }
+
+    /* ===== STATS ===== */
+    .stats { background: var(--navy-dark); padding: 48px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-item { padding: 28px 16px; text-align: center; border-right: 1px solid rgba(255,255,255,.08); }
+    .stat-item:last-child { border-right: none; }
+    .stat-number { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; color: var(--white); letter-spacing: -.02em; line-height: 1; margin-bottom: 8px; }
+    .stat-number span { color: var(--teal-light); }
+    .stat-label { font-size: .78rem; font-weight: 500; color: rgba(255,255,255,.48); letter-spacing: .05em; }
+
+    /* ===== REASONS ===== */
+    .reasons { padding: 96px 0; background: var(--gray-50); }
+    .reasons-header { text-align: center; margin-bottom: 56px; }
+    .reasons-header .section-lead { margin-inline: auto; }
+    .reasons-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 768px) { .reasons-grid { grid-template-columns: repeat(3, 1fr); } }
+    .reason-card { background: var(--white); border-radius: var(--radius-lg); padding: 36px 28px; box-shadow: var(--shadow); border: 1px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition); }
+    .reason-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .reason-icon { width: 56px; height: 56px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 20px; }
+    .reason-icon.teal   { background: rgba(30,168,150,.12); }
+    .reason-icon.navy   { background: rgba(13,58,110,.1); }
+    .reason-icon.orange { background: rgba(245,135,31,.12); }
+    .reason-num { font-size: .72rem; font-weight: 700; letter-spacing: .15em; color: var(--teal); margin-bottom: 8px; text-transform: uppercase; }
+    .reason-title { font-size: 1.05rem; font-weight: 700; color: var(--navy-dark); line-height: 1.4; margin-bottom: 12px; }
+    .reason-desc { font-size: .875rem; color: var(--gray-600); line-height: 1.8; }
+
+    /* ===== DEPARTMENTS ===== */
+    .departments { padding: 96px 0; }
+    .departments-header { text-align: center; margin-bottom: 56px; }
+    .dept-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 768px) { .dept-grid { grid-template-columns: repeat(2, 1fr); } }
+    .dept-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 360px; display: flex; align-items: flex-end; cursor: pointer; }
+    .dept-card:hover .dept-image { transform: scale(1.04); }
+    .dept-image {
+      position: absolute; inset: 0; transition: transform .6s ease;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    /* 画像URL（第1層）＋グラデーション（第2層フォールバック）
+       images/dept-pt.jpg がなければグラデーションが表示される */
+    .dept-card.pt .dept-image {
+      background-image: url('images/dept-pt.png'),
+                        linear-gradient(160deg, #0D3A6E 0%, #1EA896 100%);
+    }
+    .dept-card.ot .dept-image {
+      background-image: url('images/dept-ot.png'),
+                        linear-gradient(160deg, #07244A 0%, #1A5FA8 60%, #F5871F 100%);
+    }
+    .dept-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.1) 60%, transparent 100%); }
+    .dept-content { position: relative; z-index: 1; padding: 32px 28px; width: 100%; }
+    .dept-badge { display: inline-block; background: var(--teal); color: var(--white); font-size: .7rem; font-weight: 700; letter-spacing: .1em; padding: 4px 10px; border-radius: 50px; margin-bottom: 12px; text-transform: uppercase; }
+    .dept-name { font-size: 1.5rem; font-weight: 900; color: var(--white); margin-bottom: 8px; }
+    .dept-desc { font-size: .875rem; color: rgba(255,255,255,.75); margin-bottom: 20px; line-height: 1.7; }
+    .dept-link { display: inline-flex; align-items: center; gap: 6px; color: var(--teal-light); font-size: .875rem; font-weight: 600; }
+    .dept-link svg { transition: transform var(--transition); }
+    .dept-card:hover .dept-link svg { transform: translateX(4px); }
+
+    /* ===== OPEN CAMPUS ===== */
+    .oc-section { padding: 80px 0; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); position: relative; overflow: hidden; }
+    .oc-section::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0); background-size: 28px 28px; }
+    .oc-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
+    @media (min-width: 768px) { .oc-inner { grid-template-columns: 1fr 1fr; } }
+    .oc-label { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--teal-light); margin-bottom: 12px; }
+    .oc-title { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 900; color: var(--white); margin-bottom: 16px; line-height: 1.3; }
+    .oc-lead { color: rgba(255,255,255,.7); font-size: .9rem; line-height: 1.8; margin-bottom: 28px; }
+    .oc-dates { display: flex; flex-direction: column; gap: 12px; }
+    .oc-date-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: var(--radius); padding: 16px 20px; display: flex; align-items: center; gap: 16px; backdrop-filter: blur(8px); transition: background var(--transition); }
+    .oc-date-card:hover { background: rgba(255,255,255,.14); }
+    .oc-date-badge { background: var(--orange); color: var(--white); font-size: .7rem; font-weight: 700; padding: 4px 10px; border-radius: 50px; white-space: nowrap; }
+    .oc-date-info { flex: 1; }
+    .oc-date-main { font-size: 1rem; font-weight: 700; color: var(--white); }
+    .oc-date-sub { font-size: .78rem; color: rgba(255,255,255,.6); margin-top: 2px; }
+    .oc-date-arrow { color: rgba(255,255,255,.4); font-size: 1.1rem; }
+    .oc-cta-group { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .oc-cta-group .btn { justify-content: center; }
+    .btn-outline-white { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.45); }
+    .btn-outline-white:hover { background: rgba(255,255,255,.12); }
+
+    /* ===== CAMPUS LIFE ===== */
+    .campus-life { padding: 96px 0; background: var(--gray-50); }
+    .campus-header { text-align: center; margin-bottom: 48px; }
+    .campus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 640px) { .campus-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .campus-grid { grid-template-columns: repeat(4, 1fr); } }
+    .campus-item { aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; position: relative; }
+    .campus-item:first-child { grid-column: span 2; aspect-ratio: 2/1; }
+    @media (min-width: 1024px) { .campus-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; } }
+    .campus-item-bg {
+      position: absolute; inset: 0; transition: transform .5s ease;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .campus-item:hover .campus-item-bg { transform: scale(1.06); }
+    /* 画像URL（第1層）＋グラデーション（第2層フォールバック） */
+    .campus-item:nth-child(1) .campus-item-bg {
+      background-image: url('images/campus-01.png'),
+                        linear-gradient(135deg, #1EA896, #0D3A6E);
+    }
+    .campus-item:nth-child(2) .campus-item-bg {
+      background-image: url('images/campus-02.png'),
+                        linear-gradient(135deg, #1A5FA8, #26C4AF);
+    }
+    .campus-item:nth-child(3) .campus-item-bg {
+      background-image: url('images/campus-03.png'),
+                        linear-gradient(135deg, #F5871F, #D97016);
+    }
+    .campus-item:nth-child(4) .campus-item-bg {
+      background-image: url('images/campus-04.png'),
+                        linear-gradient(135deg, #07244A, #1EA896);
+    }
+    .campus-item:nth-child(5) .campus-item-bg {
+      background-image: url('images/campus-05.png'),
+                        linear-gradient(135deg, #26C4AF, #1A5FA8);
+    }
+    .campus-item:nth-child(6) .campus-item-bg {
+      background-image: url('images/campus-06.png'),
+                        linear-gradient(135deg, #0D3A6E, #F5871F);
+    }
+    .campus-item-label { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 16px; background: linear-gradient(to top, rgba(0,0,0,.5) 0%, transparent 60%); }
+    .campus-item-label span { font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.9); }
+    .campus-sns { text-align: center; margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    /* ===== EMPLOYMENT ===== */
+    .employment { padding: 96px 0; }
+    .employment-inner { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; }
+    @media (min-width: 768px) { .employment-inner { grid-template-columns: 1fr 1fr; } }
+    .employment-stats { display: flex; flex-direction: column; gap: 28px; }
+    .emp-stat-label { display: flex; justify-content: space-between; font-size: .875rem; font-weight: 600; color: var(--gray-700); margin-bottom: 10px; }
+    .emp-stat-label span { color: var(--teal); font-weight: 700; }
+    .emp-bar { height: 10px; background: var(--gray-100); border-radius: 50px; overflow: hidden; }
+    .emp-bar-fill { height: 100%; border-radius: 50px; background: linear-gradient(90deg, var(--navy), var(--teal)); width: 0; transition: width 1.2s ease; }
+    .emp-bar-fill.animated { width: var(--target-width); }
+    .employment-note { background: var(--gray-50); border-radius: var(--radius); padding: 20px 24px; margin-top: 8px; }
+    .employment-note p { font-size: .8rem; color: var(--gray-500); line-height: 1.7; }
+    .employment-feature { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+    .emp-feature-item { display: flex; gap: 16px; align-items: flex-start; }
+    .emp-feature-icon { width: 44px; height: 44px; flex-shrink: 0; border-radius: var(--radius-sm); background: rgba(13,58,110,.08); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .emp-feature-title { font-size: .9rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 4px; }
+    .emp-feature-desc { font-size: .82rem; color: var(--gray-600); line-height: 1.7; }
+
+    /* ===== LIFE SUPPORT ===== */
+    .life-support { padding: 96px 0; background: var(--gray-50); }
+    .support-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 56px; }
+    @media (min-width: 640px) { .support-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .support-grid { grid-template-columns: repeat(3, 1fr); } }
+    .support-card { background: var(--white); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition); }
+    .support-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .support-card-icon { font-size: 2rem; margin-bottom: 16px; }
+    .support-card-title { font-size: 1rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 8px; }
+    .support-card-desc { font-size: .85rem; color: var(--gray-600); line-height: 1.8; }
+
+    /* ===== NEWS ===== */
+    .news { padding: 80px 0; }
+    .news-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; flex-wrap: wrap; gap: 16px; }
+    .news-item { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--gray-100); }
+    .news-item:first-child { border-top: 1px solid var(--gray-100); }
+    .news-meta { display: flex; align-items: center; gap: 10px; padding-top: 2px; flex-wrap: wrap; }
+    .news-date { font-size: .8rem; color: var(--gray-500); white-space: nowrap; }
+    .news-cat { font-size: .7rem; font-weight: 700; padding: 3px 10px; border-radius: 50px; white-space: nowrap; }
+    .news-cat.info  { background: rgba(13,58,110,.08); color: var(--navy); }
+    .news-cat.event { background: rgba(30,168,150,.1);  color: var(--teal); }
+    .news-cat.oc    { background: rgba(245,135,31,.1);  color: var(--orange-dark); }
+    .news-title { font-size: .9rem; color: var(--gray-700); line-height: 1.6; transition: color var(--transition); }
+    .news-item:hover .news-title { color: var(--navy); }
+
+    /* ===== LINE BANNER ===== */
+    .line-banner { padding: 72px 0; background: linear-gradient(135deg, #04A33B 0%, #06C755 60%, #25D366 100%); position: relative; overflow: hidden; }
+    .line-banner::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0); background-size: 24px 24px; }
+    .line-banner-inner { position: relative; z-index: 1; text-align: center; }
+    .line-banner-icon { font-size: 3rem; margin-bottom: 12px; }
+    .line-banner-title { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 900; color: var(--white); margin-bottom: 12px; }
+    .line-banner-lead { font-size: .9rem; color: rgba(255,255,255,.85); margin-bottom: 28px; line-height: 1.7; }
+    .line-banner-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--white); color: #06C755; padding: 16px 36px; border-radius: 50px; font-size: .95rem; font-weight: 700; box-shadow: 0 4px 20px rgba(0,0,0,.15); transition: transform var(--transition), box-shadow var(--transition); }
+    .line-banner-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.2); }
+
+    /* ===== FOOTER ===== */
+    .site-footer { background: var(--navy-dark); padding: 64px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 48px; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; } }
+    .footer-brand .logo-jp { font-size: 1rem; font-weight: 700; color: var(--white); }
+    .footer-brand .logo-en { font-size: .65rem; color: rgba(255,255,255,.4); letter-spacing: .05em; }
+    .footer-brand-desc { font-size: .82rem; color: rgba(255,255,255,.5); margin-top: 16px; line-height: 1.8; }
+    .footer-sns { display: flex; gap: 10px; margin-top: 20px; }
+    .footer-sns a { width: 36px; height: 36px; border-radius: var(--radius-sm); background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; font-size: .95rem; transition: background var(--transition); }
+    .footer-sns a:hover { background: rgba(255,255,255,.18); }
+    .footer-nav-title { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 16px; }
+    .footer-nav-list { display: flex; flex-direction: column; gap: 10px; }
+    .footer-nav-list a { font-size: .85rem; color: rgba(255,255,255,.6); transition: color var(--transition); }
+    .footer-nav-list a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: .78rem; color: rgba(255,255,255,.4); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,.7); }
+    .footer-copy { font-size: .78rem; color: rgba(255,255,255,.35); }
+
+    /* ===== MOBILE BOTTOM NAV ===== */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 998; display: flex; background: rgba(7,36,74,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,.1); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    @media (min-width: 1024px) { .bottom-nav { display: none; } }
+    .bottom-nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px 4px; font-size: .68rem; font-weight: 700; color: rgba(255,255,255,.65); border-right: 1px solid rgba(255,255,255,.07); transition: color var(--transition), background var(--transition); }
+    .bottom-nav-btn:last-child { border-right: none; }
+    .bottom-nav-btn:hover { color: var(--white); background: rgba(255,255,255,.07); }
+    .bottom-nav-btn.primary { color: var(--orange); }
+    .bottom-nav-btn.line    { color: #06C755; }
+    .bottom-nav-btn-icon { font-size: 1.3rem; line-height: 1; }
+    @media (max-width: 1023px) { body { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); } }
+
+    /* ===== FLOATING CTA（右サイド固定） ===== */
+    .float-cta {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 950;
+      display: none;
+      flex-direction: column;
+      filter: drop-shadow(-4px 0 16px rgba(0,0,0,.18));
+    }
+    @media (min-width: 1024px) { .float-cta { display: flex; } }
+
+    .float-cta-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 76px;
+      padding: 14px 6px 12px;
+      text-decoration: none;
+      color: var(--white);
+      font-size: .63rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      letter-spacing: .02em;
+      border-radius: 0;
+      transition: width var(--transition), background var(--transition), transform var(--transition);
+      position: relative;
+    }
+    /* 上端・下端だけ角丸 */
+    .float-cta-btn:first-child { border-radius: 10px 0 0 0; }
+    .float-cta-btn:last-child  { border-radius: 0 0 0 10px; }
+
+    /* セパレーター */
+    .float-cta-btn + .float-cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 8px; right: 8px;
+      height: 1px;
+      background: rgba(255,255,255,.2);
+    }
+
+    .float-cta-btn:hover {
+      width: 86px;
+      transform: translateX(-4px);
+    }
+
+    .float-cta-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: background var(--transition);
+    }
+    .float-cta-btn:hover .float-cta-icon { background: rgba(255,255,255,.28); }
+
+    .float-cta-btn.fc-oc   { background: var(--orange); }
+    .float-cta-btn.fc-oc:hover   { background: var(--orange-dark); }
+    .float-cta-btn.fc-doc  { background: var(--navy); }
+    .float-cta-btn.fc-doc:hover  { background: #0a2e56; }
+    .float-cta-btn.fc-exam { background: var(--teal); }
+    .float-cta-btn.fc-exam:hover { background: #189e8a; }
+    .float-cta-btn.fc-line { background: #06C755; }
+    .float-cta-btn.fc-line:hover { background: #05b04b; }
+
+    /* ===== PAGE TOP ===== */
+    .page-top { position: fixed; bottom: calc(72px + env(safe-area-inset-bottom,0px)); right: 20px; z-index: 997; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--white); display: none; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: var(--shadow); transition: transform var(--transition), box-shadow var(--transition); }
+    @media (min-width: 1024px) { .page-top { bottom: 24px; right: 100px; } }
+    .page-top.visible { display: flex; }
+    .page-top:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="site-logo" aria-label="八千代リハビリテーション学院 ホーム">
+        <span class="logo-jp">八千代リハビリテーション学院</span>
+        <span class="logo-en">Yachiyo Rehabilitation College</span>
+      </a>
+      <nav class="site-nav" aria-label="グローバルナビゲーション">
+        <ul>
+          <li><a href="#about">学院案内</a></li>
+          <li><a href="#departments">学科紹介</a></li>
+          <li><a href="#admission">入試情報</a></li>
+          <li><a href="#career">就職・資格</a></li>
+          <li><a href="#campus">キャンパスライフ</a></li>
+          <li><a href="#oc">オープンキャンパス</a></li>
+        </ul>
+      </nav>
+      <div class="header-ctas">
+        <a href="#request" class="btn btn-secondary">資料請求</a>
+        <a href="#oc" class="btn btn-primary">OC予約する</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="モバイルナビゲーション">
+    <a href="#about">学院案内</a>
+    <a href="#departments">学科紹介</a>
+    <a href="#admission">入試情報</a>
+    <a href="#career">就職・資格サポート</a>
+    <a href="#campus">キャンパスライフ</a>
+    <a href="#oc">オープンキャンパス</a>
+    <div class="mobile-ctas">
+      <a href="#request" class="btn btn-secondary" style="justify-content:center;">資料請求</a>
+      <a href="#oc" class="btn btn-primary" style="justify-content:center;">OC予約をする</a>
+      <a href="#line" class="btn btn-line" style="justify-content:center;">LINEで相談する</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <!--
+      ★ 写真の差し替え方法：
+        下の .hero-photo の style 属性に画像URLを指定してください。
+        例: style="--hero-photo-url: url('images/hero.png')"
+        または: style="background-image: url('images/hero.png')"
+    -->
+    <!--
+      ★ 写真の差し替え：下の style 内 url() を実際の画像パスに変更してください。
+         例: style="background-image: url('images/hero.png')"
+    -->
+    <div class="hero-photo" style="background-image: url('images/hero.png')" aria-hidden="true"></div>
+
+    <!-- 可読性オーバーレイ -->
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <!-- ブランドカラー色調補正 -->
+    <div class="hero-tint" aria-hidden="true"></div>
+    <!-- 装飾blob -->
+    <div class="hero-blob hero-blob-a" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob-b" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+
+      <!-- Left: text -->
+      <div class="hero-text">
+        <div class="hero-eyebrow fade-in">
+          <span class="eyebrow-dot"></span>
+          <span class="eyebrow-text">カマチグループ（学校法人巨樹の会）</span>
+        </div>
+
+        <h1 class="hero-headline fade-in fade-in-delay-1">
+          リハビリの力で、<br>
+          人の人生に<br>
+          <span class="hero-mark">関わる仕事へ。</span>
+        </h1>
+
+        <!-- Hand-drawn wavy underline -->
+        <svg class="hero-wave-line" width="280" height="14" viewBox="0 0 280 14" aria-hidden="true">
+          <path d="M4 10 C50 4, 100 14, 150 7 S230 3, 276 9"
+            stroke="#1EA896" stroke-width="2.8" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"
+            stroke-dasharray="320" stroke-dashoffset="320"
+            style="animation: drawLine 1.1s cubic-bezier(.4,0,.2,1) forwards 1s;" />
+        </svg>
+
+        <p class="hero-sub fade-in fade-in-delay-2">
+          千葉・八千代市 ｜ 理学療法士・作業療法士の専門学校<br>
+          <strong>グループ20施設以上</strong>の圧倒的な実習環境で、<br>
+          即戦力のセラピストへ成長できます。
+        </p>
+
+        <div class="hero-actions fade-in fade-in-delay-3">
+          <a href="#oc" class="btn-hero-main">
+            オープンキャンパスを予約する
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M13 7l5 5-5 5M6 12h12"/></svg>
+          </a>
+          <a href="#line" class="btn-hero-ghost">
+            💬 LINEで気軽に相談
+          </a>
+        </div>
+
+        <div class="hero-scroll fade-in">
+          <span class="hero-scroll-bar"></span>
+          <span>Scroll</span>
+        </div>
+      </div>
+
+      <!-- Right: network illustration -->
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="network-svg" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Rotating outer rings -->
+          <g class="n-ring-outer">
+            <circle cx="210" cy="210" r="188" stroke="rgba(30,168,150,0.09)" stroke-width="1" stroke-dasharray="7 14"/>
+          </g>
+          <g class="n-ring-mid">
+            <circle cx="210" cy="210" r="143" stroke="rgba(30,168,150,0.13)" stroke-width="1" stroke-dasharray="5 18"/>
+          </g>
+          <!-- Static inner ring -->
+          <circle cx="210" cy="210" r="100" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <!-- Connection lines -->
+          <line x1="210" y1="58"  x2="344" y2="148" stroke="rgba(30,168,150,0.22)" stroke-width="1.2"/>
+          <line x1="344" y1="148" x2="362" y2="282" stroke="rgba(30,168,150,0.17)" stroke-width="1.2"/>
+          <line x1="362" y1="282" x2="252" y2="362" stroke="rgba(30,168,150,0.2)"  stroke-width="1.2"/>
+          <line x1="252" y1="362" x2="98"  y2="322" stroke="rgba(30,168,150,0.14)" stroke-width="1.2"/>
+          <line x1="98"  y1="322" x2="58"  y2="178" stroke="rgba(30,168,150,0.17)" stroke-width="1.2"/>
+          <line x1="58"  y1="178" x2="128" y2="68"  stroke="rgba(30,168,150,0.2)"  stroke-width="1.2"/>
+          <line x1="128" y1="68"  x2="210" y2="58"  stroke="rgba(30,168,150,0.17)" stroke-width="1.2"/>
+          <!-- Spokes to center -->
+          <line x1="210" y1="58"  x2="210" y2="210" stroke="rgba(30,168,150,0.09)" stroke-width="1"/>
+          <line x1="344" y1="148" x2="210" y2="210" stroke="rgba(30,168,150,0.09)" stroke-width="1"/>
+          <line x1="362" y1="282" x2="210" y2="210" stroke="rgba(30,168,150,0.09)" stroke-width="1"/>
+          <line x1="252" y1="362" x2="210" y2="210" stroke="rgba(30,168,150,0.09)" stroke-width="1"/>
+          <line x1="98"  y1="322" x2="210" y2="210" stroke="rgba(30,168,150,0.09)" stroke-width="1"/>
+          <line x1="58"  y1="178" x2="210" y2="210" stroke="rgba(30,168,150,0.09)" stroke-width="1"/>
+          <line x1="128" y1="68"  x2="210" y2="210" stroke="rgba(30,168,150,0.09)" stroke-width="1"/>
+          <!-- Outer nodes (floating) -->
+          <g class="n-float-a">
+            <circle cx="210" cy="58"  r="12" fill="rgba(30,168,150,0.18)"/>
+            <circle cx="210" cy="58"  r="6.5" fill="rgba(30,168,150,0.75)"/>
+            <circle cx="210" cy="58"  r="2.5" fill="white" opacity=".9"/>
+          </g>
+          <g class="n-float-b">
+            <circle cx="344" cy="148" r="16" fill="rgba(245,135,31,0.14)"/>
+            <circle cx="344" cy="148" r="9"  fill="rgba(245,135,31,0.65)"/>
+            <circle cx="344" cy="148" r="3.5" fill="white" opacity=".9"/>
+          </g>
+          <g class="n-float-c">
+            <circle cx="362" cy="282" r="10" fill="rgba(30,168,150,0.2)"/>
+            <circle cx="362" cy="282" r="5.5" fill="rgba(30,168,150,0.7)"/>
+          </g>
+          <g class="n-float-d">
+            <circle cx="252" cy="362" r="13" fill="rgba(38,196,175,0.18)"/>
+            <circle cx="252" cy="362" r="7"  fill="rgba(38,196,175,0.75)"/>
+            <circle cx="252" cy="362" r="3"  fill="white" opacity=".9"/>
+          </g>
+          <g class="n-float-e">
+            <circle cx="98"  cy="322" r="9"  fill="rgba(255,255,255,0.09)"/>
+            <circle cx="98"  cy="322" r="5"  fill="rgba(255,255,255,0.45)"/>
+          </g>
+          <g class="n-float-f">
+            <circle cx="58"  cy="178" r="11" fill="rgba(30,168,150,0.16)"/>
+            <circle cx="58"  cy="178" r="6"  fill="rgba(30,168,150,0.6)"/>
+          </g>
+          <g class="n-float-a">
+            <circle cx="128" cy="68"  r="8"  fill="rgba(255,255,255,0.1)"/>
+            <circle cx="128" cy="68"  r="4.5" fill="rgba(255,255,255,0.5)"/>
+          </g>
+          <!-- Center focal point -->
+          <circle cx="210" cy="210" r="52" fill="rgba(30,168,150,0.05)"/>
+          <circle cx="210" cy="210" r="36" fill="rgba(30,168,150,0.09)"/>
+          <circle cx="210" cy="210" r="22" fill="rgba(30,168,150,0.17)"/>
+          <circle cx="210" cy="210" r="12" fill="rgba(30,168,150,0.55)"/>
+          <circle cx="210" cy="210" r="5"  fill="white" opacity=".9"/>
+          <!-- Group label -->
+          <text x="210" y="250" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,0.3)" font-family="sans-serif" letter-spacing="1.5">KAMACHI GROUP</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Diagonal bottom cut -->
+    <div class="hero-cut" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:60px;display:block;">
+        <path d="M0,60 L1440,0 L1440,60 Z" fill="#07244A"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats" aria-label="実績数値">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">20<span>施設以上</span></div>
+          <div class="stat-label">グループ実習施設</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><span>4</span>校</div>
+          <div class="stat-label">グループ姉妹校</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">XX<span>%</span></div>
+          <div class="stat-label">国家試験合格率</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">XX<span>%</span></div>
+          <div class="stat-label">就職内定率</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REASONS ===== -->
+  <section class="reasons" id="about" aria-labelledby="reasons-title">
+    <div class="container">
+      <div class="reasons-header fade-in">
+        <span class="section-label">Why Yachiyo</span>
+        <h2 class="section-title" id="reasons-title">ヤチリハが<em>選ばれる</em>3つの理由</h2>
+        <p class="section-lead">現場で通用するセラピストを育てるために、カリキュラムから実習環境まで妥協しない。</p>
+      </div>
+      <div class="reasons-grid">
+        <div class="reason-card fade-in fade-in-delay-1">
+          <div class="reason-icon teal">🏥</div>
+          <div class="reason-num">Reason 01</div>
+          <h3 class="reason-title">カマチグループ20施設以上の圧倒的な実習環境</h3>
+          <p class="reason-desc">学校法人巨樹の会が運営する関連病院・施設でリアルな臨床を学べます。国内でも類を見ない規模の実習ネットワークが、学生の成長を支えています。</p>
+        </div>
+        <div class="reason-card fade-in fade-in-delay-2">
+          <div class="reason-icon navy">📚</div>
+          <div class="reason-num">Reason 02</div>
+          <h3 class="reason-title">国家試験対策と徹底した就職サポート</h3>
+          <p class="reason-desc">専任スタッフによる国家試験の個別指導と、グループ内の豊富な就職先ネットワーク。卒業後のキャリアまで見据えたサポート体制を整えています。</p>
+        </div>
+        <div class="reason-card fade-in fade-in-delay-3">
+          <div class="reason-icon orange">💻</div>
+          <div class="reason-num">Reason 03</div>
+          <h3 class="reason-title">現代の医療現場に対応したICT教育</h3>
+          <p class="reason-desc">電子カルテ・ICTツールの実践的な活用を在学中から習得。デジタル化が進む医療現場で即戦力として活躍できる力を身につけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DEPARTMENTS ===== -->
+  <section class="departments" id="departments" aria-labelledby="dept-title">
+    <div class="container">
+      <div class="departments-header fade-in">
+        <span class="section-label">Departments</span>
+        <h2 class="section-title" id="dept-title">2つの<em>学科</em>から選ぶ</h2>
+        <p class="section-lead">理学療法士と作業療法士、それぞれの専門性を深める2年制カリキュラム。</p>
+      </div>
+      <div class="dept-grid">
+        <article class="dept-card pt fade-in fade-in-delay-1">
+          <div class="dept-image"></div>
+          <div class="dept-content">
+            <span class="dept-badge">Physical Therapy</span>
+            <h3 class="dept-name">理学療法学科</h3>
+            <p class="dept-desc">運動機能の回復を専門とし、歩行・日常動作の改善を支援。病院・施設・スポーツ現場など幅広いフィールドで活躍できます。</p>
+            <a href="#" class="dept-link">
+              学科詳細を見る
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M13 7l5 5-5 5M6 12h12"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="dept-card ot fade-in fade-in-delay-2">
+          <div class="dept-image"></div>
+          <div class="dept-content">
+            <span class="dept-badge">Occupational Therapy</span>
+            <h3 class="dept-name">作業療法学科</h3>
+            <p class="dept-desc">日常生活・社会参加を作業を通して支援する専門家。身体・精神・発達領域など、多様な対象者に寄り添うアプローチを学びます。</p>
+            <a href="#" class="dept-link">
+              学科詳細を見る
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M13 7l5 5-5 5M6 12h12"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OPEN CAMPUS ===== -->
+  <section class="oc-section" id="oc" aria-labelledby="oc-title">
+    <div class="container">
+      <div class="oc-inner">
+        <div>
+          <span class="oc-label">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Open Campus
+          </span>
+          <h2 class="oc-title" id="oc-title">まずは体験。<br>ヤチリハを見に来て。</h2>
+          <p class="oc-lead">実際の授業・施設を体験できるオープンキャンパス。先輩学生や教員と直接話せる、進路選択の大きな一歩になります。</p>
+          <div class="oc-cta-group">
+            <a href="#" class="btn btn-primary">オープンキャンパスを予約する</a>
+            <a href="#" class="btn btn-outline-white">個別相談を申し込む</a>
+          </div>
+        </div>
+        <div>
+          <div class="oc-dates">
+            <a href="#" class="oc-date-card">
+              <span class="oc-date-badge">次回開催</span>
+              <div class="oc-date-info">
+                <div class="oc-date-main">2026年6月7日（日）10:00〜</div>
+                <div class="oc-date-sub">通常体験 ／ 在校生との交流あり</div>
+              </div>
+              <span class="oc-date-arrow">›</span>
+            </a>
+            <a href="#" class="oc-date-card">
+              <span class="oc-date-badge">受付中</span>
+              <div class="oc-date-info">
+                <div class="oc-date-main">2026年6月21日（日）10:00〜</div>
+                <div class="oc-date-sub">職業体験型オープンキャンパス</div>
+              </div>
+              <span class="oc-date-arrow">›</span>
+            </a>
+            <a href="#" class="oc-date-card">
+              <span class="oc-date-badge">受付中</span>
+              <div class="oc-date-info">
+                <div class="oc-date-main">2026年7月13日（日）10:00〜</div>
+                <div class="oc-date-sub">サマースペシャル体験会</div>
+              </div>
+              <span class="oc-date-arrow">›</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAMPUS LIFE ===== -->
+  <section class="campus-life" id="campus" aria-labelledby="campus-title">
+    <div class="container">
+      <div class="campus-header fade-in">
+        <span class="section-label">Campus Life</span>
+        <h2 class="section-title" id="campus-title">リアルな<em>キャンパスライフ</em></h2>
+        <p class="section-lead" style="margin-inline:auto;">授業だけじゃない。部活・行事・仲間との時間がセラピストとしての人間力を育てます。</p>
+      </div>
+      <div class="campus-grid">
+        <div class="campus-item fade-in"><div class="campus-item-bg"></div><div class="campus-item-label"><span>実習風景</span></div></div>
+        <div class="campus-item fade-in fade-in-delay-1"><div class="campus-item-bg"></div><div class="campus-item-label"><span>TikTok部</span></div></div>
+        <div class="campus-item fade-in fade-in-delay-2"><div class="campus-item-bg"></div><div class="campus-item-label"><span>学園祭</span></div></div>
+        <div class="campus-item fade-in fade-in-delay-1"><div class="campus-item-bg"></div><div class="campus-item-label"><span>ICT授業</span></div></div>
+        <div class="campus-item fade-in fade-in-delay-2"><div class="campus-item-bg"></div><div class="campus-item-label"><span>グループ施設見学</span></div></div>
+        <div class="campus-item fade-in fade-in-delay-3"><div class="campus-item-bg"></div><div class="campus-item-label"><span>在校生の日常</span></div></div>
+      </div>
+      <div class="campus-sns">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn btn-secondary" style="border-radius:50px;padding:10px 20px;font-size:.85rem;gap:8px;">📷 Instagram</a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="btn btn-secondary" style="border-radius:50px;padding:10px 20px;font-size:.85rem;gap:8px;">🎵 TikTok</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="btn btn-secondary" style="border-radius:50px;padding:10px 20px;font-size:.85rem;gap:8px;">▶ YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EMPLOYMENT ===== -->
+  <section class="employment" id="career" aria-labelledby="emp-title">
+    <div class="container">
+      <div class="employment-inner">
+        <div>
+          <span class="section-label fade-in">Career & License</span>
+          <h2 class="section-title fade-in" id="emp-title">卒業後の<em>未来</em>を<br>数字で見る</h2>
+          <p class="section-lead fade-in">カマチグループのネットワークが、確かな就職先と充実したキャリアパスを保証します。</p>
+          <div class="employment-feature fade-in">
+            <div class="emp-feature-item">
+              <div class="emp-feature-icon">🏥</div>
+              <div>
+                <div class="emp-feature-title">グループ内就職の優位性</div>
+                <div class="emp-feature-desc">学校法人巨樹の会が運営するグループ関連施設への就職実績あり。実習で顔なじみになった職場への就職も可能。</div>
+              </div>
+            </div>
+            <div class="emp-feature-item">
+              <div class="emp-feature-icon">📋</div>
+              <div>
+                <div class="emp-feature-title">個別の国家試験対策</div>
+                <div class="emp-feature-desc">専任スタッフが学生一人ひとりの弱点を把握し、合格まで伴走するマンツーマンサポートを提供。</div>
+              </div>
+            </div>
+            <div class="emp-feature-item">
+              <div class="emp-feature-icon">🌏</div>
+              <div>
+                <div class="emp-feature-title">多様なキャリアパス</div>
+                <div class="emp-feature-desc">病院・診療所・介護施設・スポーツ現場・教育機関など、資格取得後の活躍の場は全国に広がります。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="employment-stats fade-in">
+          <div>
+            <div class="emp-stat-label">国家試験合格率 <span>XX%</span></div>
+            <div class="emp-bar"><div class="emp-bar-fill" style="--target-width:92%;"></div></div>
+          </div>
+          <div>
+            <div class="emp-stat-label">就職内定率 <span>XX%</span></div>
+            <div class="emp-bar"><div class="emp-bar-fill" style="--target-width:98%;"></div></div>
+          </div>
+          <div>
+            <div class="emp-stat-label">グループ施設への就職 <span>XX%</span></div>
+            <div class="emp-bar"><div class="emp-bar-fill" style="--target-width:65%;"></div></div>
+          </div>
+          <div class="employment-note">
+            <p>※ XX%の箇所は実際の卒業生データに更新してください。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIFE SUPPORT ===== -->
+  <section class="life-support" aria-labelledby="support-title">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-label">Life Support</span>
+        <h2 class="section-title" id="support-title">安心して学べる<em>環境</em>が整っている</h2>
+        <p class="section-lead">学業に集中できるよう、生活面のサポートも充実。一人暮らしでも安心して通える体制を整えています。</p>
+      </div>
+      <div class="support-grid">
+        <div class="support-card fade-in fade-in-delay-1"><div class="support-card-icon">🏠</div><h3 class="support-card-title">学生寮完備</h3><p class="support-card-desc">学院近くに学生寮を完備。一人暮らしが初めての方も安心して新生活をスタートできます。家賃・設備など詳細はご相談ください。</p></div>
+        <div class="support-card fade-in fade-in-delay-2"><div class="support-card-icon">💰</div><h3 class="support-card-title">充実した奨学金制度</h3><p class="support-card-desc">各種奨学金制度を完備。経済的な不安を解消し、学業に集中できる環境をサポートします。社会人入学の方向けの給付金情報もご案内可能。</p></div>
+        <div class="support-card fade-in fade-in-delay-3"><div class="support-card-icon">🚃</div><h3 class="support-card-title">アクセス良好</h3><p class="support-card-desc">千葉・八千代市の中心部に位置し、電車・バスでのアクセスが便利。通学定期代の節約や、アルバイトとの両立もしやすい立地です。</p></div>
+        <div class="support-card fade-in fade-in-delay-1"><div class="support-card-icon">👨‍🏫</div><h3 class="support-card-title">少人数制のきめ細やかな指導</h3><p class="support-card-desc">1クラスの人数を抑えた少人数制で、教員が学生一人ひとりに目を向けた指導を実施。つまずきをそのままにしない体制が好評です。</p></div>
+        <div class="support-card fade-in fade-in-delay-2"><div class="support-card-icon">🎓</div><h3 class="support-card-title">姉妹校・編入サポート</h3><p class="support-card-desc">カマチグループ4つの姉妹校とのネットワークにより、進路の幅が広がります。さらなる上位資格取得や専門性強化のサポートも可能です。</p></div>
+        <div class="support-card fade-in fade-in-delay-3"><div class="support-card-icon">💬</div><h3 class="support-card-title">在学中の悩み相談</h3><p class="support-card-desc">学業・生活・人間関係など、在学中のあらゆる悩みに対応するカウンセリング体制を整備。一人で抱え込まない環境づくりを大切にしています。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWS ===== -->
+  <section class="news" aria-labelledby="news-title">
+    <div class="container">
+      <div class="news-header">
+        <div>
+          <span class="section-label">News & Topics</span>
+          <h2 class="section-title" id="news-title">お知らせ</h2>
+        </div>
+        <a href="#" class="btn btn-secondary" style="border-radius:50px;padding:10px 20px;font-size:.85rem;">すべて見る</a>
+      </div>
+      <ul class="news-list fade-in">
+        <li class="news-item"><div class="news-meta"><time class="news-date">2026.05.10</time><span class="news-cat oc">OC</span></div><a href="#" class="news-title">6月・7月のオープンキャンパス日程を公開しました</a></li>
+        <li class="news-item"><div class="news-meta"><time class="news-date">2026.04.28</time><span class="news-cat event">イベント</span></div><a href="#" class="news-title">2026年度 学校案内パンフレットの資料請求を開始しました</a></li>
+        <li class="news-item"><div class="news-meta"><time class="news-date">2026.04.15</time><span class="news-cat info">お知らせ</span></div><a href="#" class="news-title">新2年生の国家試験に向けた特別講習会を開始しました</a></li>
+        <li class="news-item"><div class="news-meta"><time class="news-date">2026.03.20</time><span class="news-cat info">お知らせ</span></div><a href="#" class="news-title">2025年度 卒業式を挙行しました。卒業生の皆様おめでとうございます</a></li>
+        <li class="news-item"><div class="news-meta"><time class="news-date">2026.03.05</time><span class="news-cat event">イベント</span></div><a href="#" class="news-title">オープンキャンパス参加者の声：「実習環境のリアルさに驚いた」</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== LINE CTA ===== -->
+  <section class="line-banner" id="line" aria-labelledby="line-title">
+    <div class="container line-banner-inner">
+      <div class="line-banner-icon">💬</div>
+      <h2 class="line-banner-title" id="line-title">まずはLINEで、気軽に相談してみませんか？</h2>
+      <p class="line-banner-lead">進路の悩み・学費のこと・どんな職業か知りたいなど、何でもOK。<br>招待なしでいつでもご連絡ください。</p>
+      <a href="#" class="line-banner-btn">
+        <svg width="22" height="22" viewBox="0 0 48 48" fill="currentColor"><path d="M24 4C12.954 4 4 12.059 4 22c0 5.678 2.794 10.74 7.188 14.125C10.668 37.5 10 39.625 10 42c0 .5.438.688.813.5 3.188-1.5 7.5-4.5 9.625-5.875C21.562 36.812 22.75 37 24 37c11.046 0 20-8.059 20-18S35.046 4 24 4z"/></svg>
+        LINE友だち追加（無料）
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="request">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-jp">八千代リハビリテーション学院</div>
+          <div class="logo-en">Yachiyo Rehabilitation College</div>
+          <p class="footer-brand-desc">カマチグループ（学校法人巨樹の会）が運営する、<br>千葉・八千代市の理学療法士・作業療法士養成専門学校。<br>〒276-XXXX 千葉県八千代市 XXX-X</p>
+          <div class="footer-sns">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="TikTok">🎵</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="X(Twitter)">𝕏</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-nav-title">学校案内</div>
+          <ul class="footer-nav-list"><li><a href="#">学院案内</a></li><li><a href="#">理学療法学科</a></li><li><a href="#">作業療法学科</a></li><li><a href="#">キャンパスライフ</a></li></ul>
+        </div>
+        <div>
+          <div class="footer-nav-title">入試・資料</div>
+          <ul class="footer-nav-list"><li><a href="#">入試情報</a></li><li><a href="#">学費・奨学金</a></li><li><a href="#">デジタルパンフレット</a></li><li><a href="#">資料請求（無料）</a></li></ul>
+        </div>
+        <div>
+          <div class="footer-nav-title">サポート</div>
+          <ul class="footer-nav-list"><li><a href="#">就職・資格サポート</a></li><li><a href="#">生活サポート</a></li><li><a href="#">オープンキャンパス</a></li><li><a href="#">お問い合わせ</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-links">
+          <a href="#">プライバシーポリシー</a>
+          <a href="#">サイトマップ</a>
+          <a href="#">お問い合わせ</a>
+        </div>
+        <p class="footer-copy">© 2026 八千代リハビリテーション学院. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MOBILE BOTTOM NAV ===== -->
+  <nav class="bottom-nav" aria-label="クイックアクション">
+    <a href="#oc" class="bottom-nav-btn primary"><span class="bottom-nav-btn-icon">📅</span>OC予約</a>
+    <a href="#request" class="bottom-nav-btn"><span class="bottom-nav-btn-icon">📄</span>資料請求</a>
+    <a href="#line" class="bottom-nav-btn line"><span class="bottom-nav-btn-icon">💬</span>LINE相談</a>
+  </nav>
+
+  <!-- ===== FLOATING CTA（右サイド） ===== -->
+  <aside class="float-cta" aria-label="クイックアクション">
+    <a href="#oc" class="float-cta-btn fc-oc">
+      <span class="float-cta-icon">📅</span>
+      <span>オープン<br>キャンパス</span>
+    </a>
+    <a href="#request" class="float-cta-btn fc-doc">
+      <span class="float-cta-icon">📄</span>
+      <span>資料<br>請求</span>
+    </a>
+    <a href="#admission" class="float-cta-btn fc-exam">
+      <span class="float-cta-icon">✏️</span>
+      <span>入試<br>情報</span>
+    </a>
+    <a href="#line" class="float-cta-btn fc-line">
+      <span class="float-cta-icon">
+        <svg width="14" height="14" viewBox="0 0 48 48" fill="currentColor"><path d="M24 4C12.954 4 4 12.059 4 22c0 5.678 2.794 10.74 7.188 14.125C10.668 37.5 10 39.625 10 42c0 .5.438.688.813.5 3.188-1.5 7.5-4.5 9.625-5.875C21.562 36.812 22.75 37 24 37c11.046 0 20-8.059 20-18S35.046 4 24 4z"/></svg>
+      </span>
+      <span>LINE<br>相談</span>
+    </a>
+  </aside>
+
+  <button class="page-top" id="pageTop" aria-label="ページトップへ戻る">↑</button>
+
+  <script>
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Fade-in on scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+    // Progress bar animation
+    const barIo = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('animated'); barIo.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.emp-bar-fill').forEach(el => barIo.observe(el));
+
+    // Page top
+    const pageTopBtn = document.getElementById('pageTop');
+    window.addEventListener('scroll', () => { pageTopBtn.classList.toggle('visible', scrollY > 400); }, { passive: true });
+    pageTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
